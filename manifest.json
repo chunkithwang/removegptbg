@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Remove ChatGPT Background",
+  "version": "1.0.0",
+  "description": "Remove background images from ChatGPT website",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://chatgpt.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Remove ChatGPT Background"
+  }
+}

@@ -1,0 +1,39 @@
+/* Hide ChatGPT background images */
+
+/* Target the specific background images from burrito-nux */
+img[src*="persistent.oaistatic.com/burrito-nux"],
+img[srcset*="persistent.oaistatic.com/burrito-nux"] {
+  display: none !important;
+}
+
+/* Target source elements with burrito-nux images */
+source[srcset*="persistent.oaistatic.com/burrito-nux"] {
+  display: none !important;
+}
+
+/* Target images with the specific classes and properties */
+img.absolute.inset-0.h-full.w-full[alt=""][aria-hidden="true"] {
+  display: none !important;
+}
+
+/* More specific targeting for background blur images */
+img[class*="blur-2xl"],
+img[class*="opacity-50"],
+img[class*="opacity-30"] {
+  display: none !important;
+}
+
+/* Target any image with scale and blur effects that might be background */
+img[class*="scale-"][class*="blur-"] {
+  display: none !important;
+}
+
+/* Hide any container that might hold these background images */
+picture:has(source[srcset*="persistent.oaistatic.com/burrito-nux"]) {
+  display: none !important;
+}
+
+/* Additional targeting for common ChatGPT background patterns */
+[style*="background-image"][style*="persistent.oaistatic.com"] {
+  background-image: none !important;
+}
